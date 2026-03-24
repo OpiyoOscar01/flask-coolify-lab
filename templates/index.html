@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud Computing with Flask | Opiyo Oscar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .main-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+        /* Two-column layout */
+        .content-grid {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+        /* Sidebar - Author Info */
+        .sidebar {
+            flex: 0 0 280px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 25px 20px;
+            height: fit-content;
+            border: 1px solid rgba(255,255,255,0.2);
+            position: sticky;
+            top: 30px;
+        }
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(2px);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        /* Author Card Styling */
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #22c55e, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.5rem;
+        }
+        .author-name {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #bbf7d0;
+            margin-bottom: 5px;
+        }
+        .author-title {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .info-row {
+            margin: 15px 0;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .info-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+        .badge-side {
+            background: #22c55e;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            text-align: center;
+            margin-top: 15px;
+            display: inline-block;
+            width: 100%;
+        }
+        /* Main Content Styling */
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff, #93c5fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .lab-badge {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-top: 30px;
+            color: #bfdbfe;
+            border-left: 4px solid #3b82f6;
+            padding-left: 15px;
+            font-size: 1.5rem;
+        }
+        h3 {
+            color: #a5f3fc;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        p, li {
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+        ul, ol {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .service-card {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255,255,255,0.15);
+        }
+        .highlight {
+            background: rgba(34, 197, 94, 0.2);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-family: monospace;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+        }
+        @media (max-width: 900px) {
+            .content-grid {
+                flex-direction: column;
+            }
+            .sidebar {
+                flex: auto;
+                position: static;
+                margin-bottom: 20px;
+            }
+            .main-wrapper {
+                padding: 20px;
+            }
+            .main-content {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="content-grid">
+            <!-- SIDEBAR - Author & Student Details First, Prominently Placed -->
+            <aside class="sidebar">
+                <div class="profile-img">👨‍🎓</div>
+                <div class="author-name">Opiyo Oscar</div>
+                <div class="author-title">Cloud Computing Student</div>
+                
+                <div class="info-row">
+                    <div class="info-label">🎓 Program</div>
+                    <div class="info-value">Software Engineering</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">🏛️ University</div>
+                    <div class="info-value">Makerere University</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">🆔 Student Number</div>
+                    <div class="info-value">2300701330</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">📋 Registration Number</div>
+                    <div class="info-value">23/U/1330</div>
+                </div>
+                
+                <div class="info-row">
+                    <div class="info-label">📧 Contact</div>
+                    <div class="info-value">opiyo.oscar@mak.ac.ug</div>
+                </div>
+                
+                <div class="badge-side">☁️ PaaS Lab Assignment</div>
+                <div class="badge-side" style="background: #1e293b; margin-top: 8px;">🐳 Flask + Docker + Coolify</div>
+            </aside>
+
+            <!-- MAIN CONTENT - Cloud Computing Educational Content -->
+            <main class="main-content">
+                <span class="lab-badge">📘 Lab 4: Platform as a Service (PaaS)</span>
+                <h1>☁️ Introduction to Cloud Computing</h1>
+                
+                <p>
+                    <strong>Cloud computing</strong> is the on-demand delivery of IT resources over the internet with pay-as-you-go pricing.
+                    Instead of buying, owning, and maintaining physical data centers and servers, you can access technology
+                    services such as computing power, storage, and databases from a cloud provider on an as-needed basis.
+                </p>
+
+                <h2>📌 What is Cloud Computing?</h2>
+                <p>
+                    Cloud computing is the delivery of computing services — including servers, storage, databases,
+                    networking, software, analytics, and intelligence — over the internet ("the cloud") to offer
+                    faster innovation, flexible resources, and economies of scale. Organizations use cloud computing
+                    to reduce infrastructure costs, scale dynamically, and deploy applications globally in minutes.
+                </p>
+
+                <h2>🚀 Why Cloud Computing Matters</h2>
+                <ul>
+                    <li><strong>Scalability:</strong> Resources scale up or down instantly based on traffic and demand.</li>
+                    <li><strong>Cost Efficiency:</strong> Pay only for what you use — no upfront hardware costs.</li>
+                    <li><strong>High Availability:</strong> Applications run across multiple data centers for 99.99% uptime.</li>
+                    <li><strong>Security:</strong> Cloud providers offer advanced encryption, identity management, and compliance.</li>
+                    <li><strong>Global Reach:</strong> Deploy applications in regions close to users for low latency.</li>
+                </ul>
+
+                <h2>🏗️ The Three Main Cloud Service Models</h2>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <strong>🏠 IaaS</strong><br>
+                        Infrastructure as a Service<br>
+                        <small>Virtual machines, storage, networks</small>
+                    </div>
+                    <div class="service-card">
+                        <strong>⚙️ PaaS</strong><br>
+                        Platform as a Service<br>
+                        <small>Runtime, middleware, development tools</small>
+                    </div>
+                    <div class="service-card">
+                        <strong>💻 SaaS</strong><br>
+                        Software as a Service<br>
+                        <small>Ready-to-use applications</small>
+                    </div>
+                </div>
+
+                <h2>🧩 Platform as a Service (PaaS) — The Focus of This Lab</h2>
+                <p>
+                    <strong>Platform as a Service (PaaS)</strong> is a cloud computing model that provides developers
+                    with a complete platform — hardware, operating system, runtime, and middleware — to build, deploy,
+                    and manage applications without the complexity of maintaining the underlying infrastructure.
+                </p>
+                <p>
+                    With PaaS, developers focus purely on writing code. The platform handles server provisioning,
+                    load balancing, security patches, and scaling. Examples include <strong>Google App Engine (GAE)</strong>,
+                    <strong>Heroku</strong>, and open-source tools like <strong>Coolify</strong>.
+                </p>
+
+                <h3>✅ Benefits of PaaS:</h3>
+                <ul>
+                    <li><strong>Reduced Operational Overhead:</strong> No server management or OS patching.</li>
+                    <li><strong>Faster Time-to-Market:</strong> Deploy applications in minutes, not weeks.</li>
+                    <li><strong>Automatic Scaling:</strong> Handles traffic spikes seamlessly.</li>
+                    <li><strong>Built-in Security:</strong> Providers manage firewalls, encryption, and updates.</li>
+                </ul>
+
+                <h2>🐳 Docker & Coolify in This Lab</h2>
+                <p>
+                    This lab demonstrates PaaS principles using:
+                </p>
+                <ul>
+                    <li><strong>Flask:</strong> A lightweight Python web framework for building the application.</li>
+                    <li><strong>Docker:</strong> Containerizes the app to ensure consistency across environments.</li>
+                    <li><strong>Coolify:</strong> An open-source, self-hostable PaaS alternative that automates deployment, SSL certificates, and scaling — similar to Google App Engine but with more control.</li>
+                </ul>
+                <p>
+                    By deploying this Flask application through Coolify, we experience how PaaS abstracts infrastructure:
+                    we simply push our containerized code, and Coolify handles deployment, networking, and availability.
+                </p>
+
+                <h2>🔧 Lab Workflow</h2>
+                <ol>
+                    <li>Create a Flask web application with educational content about cloud computing.</li>
+                    <li>Containerize the app using Docker (Dockerfile).</li>
+                    <li>Deploy the containerized application using Coolify (PaaS platform).</li>
+                    <li>Access the live application via a public URL.</li>
+                </ol>
+
+                <h2>🌍 Real-World Cloud Providers</h2>
+                <p>
+                    Major cloud providers include:
+                    <span class="highlight">Amazon Web Services (AWS)</span>,
+                    <span class="highlight">Microsoft Azure</span>,
+                    <span class="highlight">Google Cloud Platform (GCP)</span>,
+                    <span class="highlight">IBM Cloud</span>, and
+                    <span class="highlight">Oracle Cloud</span>.
+                    Each offers PaaS services like AWS Elastic Beanstalk, Azure App Service, and Google App Engine.
+                </p>
+
+                <div class="footer">
+                    🚀 Deployed using Flask | Docker | Coolify<br>
+                    📘 Cloud Computing Lab — Platform as a Service (PaaS) Demonstration
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
